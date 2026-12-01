@@ -1,13 +1,6 @@
-
-# Visual Studio
+[Bb]in/
+[Oo]bj/
 .vs/
 *.user
 *.suo
-
-# Compilación de .NET
-[Bb]in/
-[Oo]bj/
-
-# Archivos temporales
-*.cache
-*.log
+*.slnLaunch.user
