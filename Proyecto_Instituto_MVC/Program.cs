@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Proyecto_Instituto_MVC.Services;
 using Proyecto_Instituto_MVC.Services.Implementations;
 using Proyecto_Instituto_MVC.Services.Interfaces;
 
@@ -7,6 +8,20 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddHttpClient<IAuthApiService, AuthApiService>(client =>
+{
+    client.BaseAddress = new Uri(
+        builder.Configuration["ApiSettings:BaseUrl"]!
+    );
+});
+
+builder.Services.AddHttpClient<IAlumnoService, AlumnoService>(client =>
+{
+    client.BaseAddress = new Uri(
+        builder.Configuration["ApiSettings:BaseUrl"]!
+    );
+});
+
+builder.Services.AddHttpClient<IDashboardApiService, DashboardApiService>(client =>
 {
     client.BaseAddress = new Uri(
         builder.Configuration["ApiSettings:BaseUrl"]!

@@ -1,0 +1,124 @@
+﻿@model Proyecto_Instituto_MVC.DTOs.Dashboard.DashboardDto
+@{
+    ViewData["Title"] = "Dashboard / Estadística";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Dashboard y Estadística</h2>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card p-3">
+                <small class="text-muted">Alumnos Activos</small>
+                <h4>@Model.Resumen.TotalAlumnosActivos</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3">
+                <small class="text-muted">Alumnos Inactivos</small>
+                <h4>@Model.Resumen.TotalAlumnosInactivos</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3">
+                <small class="text-muted">Matrículas Confirmadas</small>
+                <h4>@Model.Resumen.TotalMatriculasConfirmadas</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3">
+                <small class="text-muted">Recaudación Ciclos</small>
+                <h4>S/ @Model.Resumen.TotalRecaudacionCiclos.ToString("N2")</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card p-3">
+                <small class="text-muted">Pagos Iniciales</small>
+                <h5>@Model.Resumen.TotalPagosIniciales</h5>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-3">
+                <small class="text-muted">Pagos Pendientes de Matrícula</small>
+                <h5>@Model.Resumen.PagosPendientesDeMatricula</h5>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-3">
+                <small class="text-muted">Monto Total Pagos Iniciales</small>
+                <h5>S/ @Model.Resumen.MontoTotalPagosIniciales.ToString("N2")</h5>
+            </div>
+        </div>
+    </div>
+
+    <h4>Matrículas por Carrera</h4>
+    <table class="table table-bordered table-striped mb-4">
+        <thead>
+            <tr>
+                <th>Carrera</th>
+                <th>Cantidad Matrículas</th>
+                <th>Total Ciclo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.MatriculasPorCarrera.Count == 0)
+            {
+                <tr>
+                    <td colspan="3" class="text-center">Sin datos disponibles.</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var item in Model.MatriculasPorCarrera)
+                {
+                    <tr>
+                        <td>@item.Carrera</td>
+                        <td>@item.CantidadMatriculas</td>
+                        <td>S/ @item.TotalCiclo.ToString("N2")</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+    <h4>Actividad Reciente</h4>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Alumno</th>
+                <th>Documento</th>
+                <th>Carrera</th>
+                <th>Turno</th>
+                <th>Modalidad</th>
+                <th>Total Ciclo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.ActividadReciente.Count == 0)
+            {
+                <tr>
+                    <td colspan="7" class="text-center">Sin actividad reciente.</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var act in Model.ActividadReciente)
+                {
+                    <tr>
+                        <td>@act.FechaMatricula.ToString("dd/MM/yyyy")</td>
+                        <td>@act.Alumno</td>
+                        <td>@act.Documento</td>
+                        <td>@act.Carrera</td>
+                        <td>@act.Turno</td>
+                        <td>@act.Modalidad</td>
+                        <td>S/ @act.TotalCiclo.ToString("N2")</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
