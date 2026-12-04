@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Proyecto_Instituto_MVC/Proyecto_Instituto_MVC.csproj" />
+  <Project Path="Proyecto_Instituto_API/Proyecto_Instituto_API.csproj" Id="2aea9131-2917-4473-a228-22e38a84bf23" />
+</Solution>
