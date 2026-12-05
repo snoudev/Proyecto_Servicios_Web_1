@@ -110,9 +110,6 @@ public class AlumnosController(AlumnoService alumnoService) : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CambiarEstado(int id, bool estado)
     {
-        Console.WriteLine($"ID recibido: {id}");
-        Console.WriteLine($"Estado recibido por MVC: {estado}");
-
         var resultado = await alumnoService.CambiarEstadoAsync(id, estado);
 
         TempData[resultado.Ok ? "MensajeExito" : "MensajeError"] = resultado.Mensaje;
