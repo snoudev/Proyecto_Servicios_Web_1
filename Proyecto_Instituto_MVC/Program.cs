@@ -1,12 +1,25 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
-using Proyecto_Instituto_MVC.Services.Implementations;
-using Proyecto_Instituto_MVC.Services.Interfaces;
+using Proyecto_Instituto_MVC.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddHttpClient<IAuthApiService, AuthApiService>(client =>
+builder.Services.AddHttpClient<AuthApiService>(client =>
+{
+    client.BaseAddress = new Uri(
+        builder.Configuration["ApiSettings:BaseUrl"]!
+    );
+});
+
+builder.Services.AddHttpClient<DashboardService>(client =>
+{
+    client.BaseAddress = new Uri(
+        builder.Configuration["ApiSettings:BaseUrl"]!
+    );
+});
+
+builder.Services.AddHttpClient<AlumnoService>(client =>
 {
     client.BaseAddress = new Uri(
         builder.Configuration["ApiSettings:BaseUrl"]!
@@ -47,7 +60,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Dashboard}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 app.Run();

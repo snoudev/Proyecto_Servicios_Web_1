@@ -4,12 +4,12 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Proyecto_Instituto_MVC.Models.ViewModels;
 using Proyecto_Instituto_MVC.DTOs.Auth;
-using Proyecto_Instituto_MVC.Services.Interfaces;
+using Proyecto_Instituto_MVC.Services;
 using System.Security.Claims;
 
 namespace Proyecto_Instituto_MVC.Controllers;
 
-public class AccountController(IAuthApiService authApiService) : Controller
+public class AccountController(AuthApiService authApiService) : Controller
 {
     [HttpGet]
     public IActionResult Login(string? returnUrl = null)
@@ -19,7 +19,7 @@ public class AccountController(IAuthApiService authApiService) : Controller
             if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
                 return LocalRedirect(returnUrl);
 
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Index", "Dashboard");
         }
 
         ViewData["ReturnUrl"] = returnUrl;
@@ -66,7 +66,7 @@ public class AccountController(IAuthApiService authApiService) : Controller
         if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
             return LocalRedirect(returnUrl);
 
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("Index", "Dashboard");
     }
 
     [Authorize]

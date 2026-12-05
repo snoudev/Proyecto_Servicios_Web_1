@@ -3,8 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Proyecto_Instituto_API.Data;
 using Proyecto_Instituto_API.Models.Entities;
-using Proyecto_Instituto_API.Services.Implementations;
-using Proyecto_Instituto_API.Services.Interfaces;
+using Proyecto_Instituto_API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,12 +17,13 @@ builder.Services.AddDbContext<InstitutoDbContext>(options =>
     )
 );
 
-builder.Services.AddScoped<IAuthService, AuthService>();
-
+builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<AlumnoService>();
+builder.Services.AddScoped<DashboardService>();
+builder.Services.AddScoped<CatalogoService>();
+    
 // Servicio para gestionar hashes de contraseñas
 builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
-
-// Aquí agregaremos la configuración de autenticación y autorización.
 
 var app = builder.Build();
 
@@ -35,7 +35,6 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
-// Aquí agregaremos los middlewares de autenticación y autorización.
 
 app.MapControllers();
 

@@ -1,9 +1,8 @@
 ﻿using Proyecto_Instituto_MVC.DTOs.Auth;
-using Proyecto_Instituto_MVC.Services.Interfaces;
 
-namespace Proyecto_Instituto_MVC.Services.Implementations;
+namespace Proyecto_Instituto_MVC.Services;
 
-public class AuthApiService(HttpClient httpClient) : IAuthApiService
+public class AuthApiService(HttpClient httpClient) 
 {
     public async Task<LoginApiResponse?> LoginAsync(LoginApiRequest request)
     {
