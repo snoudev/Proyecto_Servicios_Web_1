@@ -21,7 +21,9 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<AlumnoService>();
 builder.Services.AddScoped<DashboardService>();
 builder.Services.AddScoped<CatalogoService>();
-    
+builder.Services.AddScoped<PagoMatriculaService>();
+builder.Services.AddScoped<MatriculaService>();
+
 // Servicio para gestionar hashes de contraseñas
 builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 

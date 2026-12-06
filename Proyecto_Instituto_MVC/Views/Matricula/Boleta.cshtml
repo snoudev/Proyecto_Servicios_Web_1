@@ -1,0 +1,34 @@
+﻿@using Proyecto_Instituto_MVC.DTOs.Matricula
+@model MatriculaApiResponse
+
+<h2>Boleta informativa de matrícula</h2>
+
+<p><strong>Instituto:</strong> @Model.NombreInstituto</p>
+<p><strong>Fecha de matrícula:</strong> @Model.FechaMatricula.ToString("dd/MM/yyyy")</p>
+<p><strong>Alumno:</strong> @Model.NombreCompletoAlumno (@Model.TipoDocumento: @Model.Documento)</p>
+<p><strong>Carrera:</strong> @Model.Carrera</p>
+<p><strong>Ciclo:</strong> Ciclo @Model.NumeroCiclo (@Model.DuracionMeses meses)</p>
+<p><strong>Turno:</strong> @Model.Turno</p>
+<p><strong>Modalidad:</strong> @Model.Modalidad</p>
+
+<h3>Cursos del ciclo</h3>
+<ul>
+    @foreach (var curso in Model.Cursos)
+    {
+        <li>@curso.NombreCurso — S/ @curso.PrecioAplicado.ToString("0.00")</li>
+    }
+</ul>
+
+<p><strong>Pago inicial:</strong> S/ @Model.PagoInicial.ToString("0.00") (@Model.EstadoPagoInicial)</p>
+<p><strong>Total del ciclo:</strong> S/ @Model.TotalCiclo.ToString("0.00")</p>
+
+<h3>Cronograma informativo mensual</h3>
+<ul>
+    @foreach (var cuota in Model.CronogramaMensual)
+    {
+        <li>Cuota @cuota.NumeroCuota: S/ @cuota.Monto.ToString("0.00")</li>
+    }
+</ul>
+
+<a asp-controller="Matricula" asp-action="Index">Ver matrículas</a>
+<a asp-controller="PagoMatricula" asp-action="Registrar">Nuevo pago inicial</a>
