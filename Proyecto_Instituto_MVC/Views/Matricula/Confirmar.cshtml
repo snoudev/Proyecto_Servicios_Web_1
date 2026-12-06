@@ -1,0 +1,56 @@
+﻿@using Proyecto_Instituto_MVC.DTOs.Catalogo
+@using Proyecto_Instituto_MVC.DTOs.Matricula
+@model ConfirmarMatriculaApiRequest
+@{
+    var carreras = ViewBag.Carreras as List<CatalogoItemApiResponse> ?? [];
+    var turnos = ViewBag.Turnos as List<CatalogoItemApiResponse> ?? [];
+    var modalidades = ViewBag.Modalidades as List<CatalogoItemApiResponse> ?? [];
+}
+
+<h2>Confirmar matrícula (Ciclo 1)</h2>
+
+@if (TempData["Error"] is string err)
+{
+    <p>@err</p>
+}
+
+<form asp-controller="Matricula" asp-action="Confirmar" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="IdAlumno" />
+    <input type="hidden" asp-for="IdPagoMatricula" />
+
+    <div>
+        <label>Carrera:</label>
+        <select asp-for="IdCarrera">
+            <option value="">-- Selecciona carrera --</option>
+            @foreach (var c in carreras)
+            {
+                <option value="@c.Id">@c.Nombre</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label>Turno:</label>
+        <select asp-for="IdTurno">
+            <option value="">-- Selecciona turno --</option>
+            @foreach (var t in turnos)
+            {
+                <option value="@t.Id">@t.Nombre</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label>Modalidad:</label>
+        <select asp-for="IdModalidad">
+            <option value="">-- Selecciona modalidad --</option>
+            @foreach (var m in modalidades)
+            {
+                <option value="@m.Id">@m.Nombre</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit">Confirmar matrícula</button>
+</form>
