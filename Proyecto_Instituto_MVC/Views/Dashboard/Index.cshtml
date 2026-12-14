@@ -1,4 +1,4 @@
-﻿@model Proyecto_Instituto_MVC.DTOs.Dash.DashboardApiResponse
+@model Proyecto_Instituto_MVC.DTOs.Dash.DashboardApiResponse
 @{
     ViewData["Title"] = "Dashboard / Estadística";
     var resumen = Model?.Resumen ?? new Proyecto_Instituto_MVC.DTOs.Dash.DashboardResumenApiResponse();
@@ -9,7 +9,7 @@
 <div class="container py-4">
     <header class="page-heading mb-4">
         <h1 class="h2 mb-1">Dashboard</h1>
-        <p class="text-muted mb-0">Resumen general del instituto</p>
+        <p class="text-muted mb-0">Resumen general de Campus 360</p>
     </header>
 
     <div class="row g-3 mb-3">
@@ -76,14 +76,27 @@
 
     <section class="card institution-card mb-4" aria-labelledby="matriculasPorCarrera">
         <div class="card-body">
-            <h2 id="matriculasPorCarrera" class="section-title">Matrículas por Carrera</h2>
+            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-3">
+                <h2 id="matriculasPorCarrera" class="section-title mb-0">Matrículas por Carrera</h2>
+                <div class="dashboard-filter">
+                    <label for="filtroCarrera" class="form-label small mb-1">Carrera</label>
+                    <select id="filtroCarrera" class="form-select" aria-describedby="alcanceFiltro">
+                <option value="">Todas las carreras</option>
+                @foreach (var nombre in carreras.Select(c => c.Carrera).Concat(actividad.Select(a => a.Carrera)).Distinct().OrderBy(n => n))
+                {
+                    <option value="@nombre">@nombre</option>
+                }
+            </select>
+                </div>
+            </div>
+            <p id="alcanceFiltro" class="small text-muted mb-3">El filtro aplica a ambas tablas; los indicadores superiores son generales.</p>
             <div class="table-responsive">
     <table class="table institution-table table-hover align-middle mb-0">
         <thead>
             <tr>
                 <th scope="col">Carrera</th>
-                <th scope="col">Cantidad Matrículas</th>
-                <th scope="col">Total Ciclo</th>
+                <th scope="col" class="text-end">Cantidad Matrículas</th>
+                <th scope="col" class="text-end">Total Ciclo</th>
             </tr>
         </thead>
         <tbody>
@@ -97,13 +110,14 @@
             {
                 foreach (var item in carreras)
                 {
-                    <tr>
+                    <tr data-carrera="@item.Carrera" data-tabla="carreras">
                         <td>@item.Carrera</td>
-                        <td>@item.CantidadMatriculas</td>
-                        <td>S/ @item.TotalCiclo.ToString("N2")</td>
+                        <td class="text-end">@item.CantidadMatriculas</td>
+                        <td class="text-end text-nowrap">S/ @item.TotalCiclo.ToString("N2")</td>
                     </tr>
                 }
             }
+            <tr id="sinCarrerasFiltradas" hidden><td colspan="3" class="text-center text-muted">Sin datos para esta carrera.</td></tr>
         </tbody>
     </table>
             </div>
@@ -123,7 +137,7 @@
                 <th scope="col">Carrera</th>
                 <th scope="col">Turno</th>
                 <th scope="col">Modalidad</th>
-                <th scope="col">Total Ciclo</th>
+                <th scope="col" class="text-end">Total Ciclo</th>
             </tr>
         </thead>
         <tbody>
@@ -137,17 +151,18 @@
             {
                 foreach (var act in actividad)
                 {
-                    <tr>
+                    <tr data-carrera="@act.Carrera" data-tabla="actividad">
                         <td>@act.FechaMatricula.ToString("dd/MM/yyyy")</td>
                         <td>@act.Alumno</td>
                         <td>@act.Documento</td>
                         <td>@act.Carrera</td>
                         <td>@act.Turno</td>
                         <td>@act.Modalidad</td>
-                        <td>S/ @act.TotalCiclo.ToString("N2")</td>
+                        <td class="text-end text-nowrap">S/ @act.TotalCiclo.ToString("N2")</td>
                     </tr>
                 }
             }
+            <tr id="sinActividadFiltrada" hidden><td colspan="7" class="text-center text-muted">Sin actividad reciente para esta carrera.</td></tr>
         </tbody>
     </table>
             </div>

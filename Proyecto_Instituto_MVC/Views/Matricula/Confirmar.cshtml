@@ -1,6 +1,7 @@
 @using Proyecto_Instituto_MVC.DTOs.Catalogo
 @using Proyecto_Instituto_MVC.DTOs.Matricula
 @model ConfirmarMatriculaApiRequest
+
 @{
     ViewData["Title"] = "Confirmar matrícula";
     var carreras = ViewBag.Carreras as List<CatalogoItemApiResponse> ?? [];
@@ -20,9 +21,15 @@
         <div class="alert alert-danger" role="alert">@err</div>
     }
 
+    <section class="card institution-card mb-4" aria-labelledby="alumnoMatricula">
+        <div class="card-body p-4">
+            <h2 id="alumnoMatricula" class="section-title">Datos del alumno</h2><span class="detail-label">Identificador del alumno</span><strong>@Model.IdAlumno</strong>
+        </div>
+    </section>
+
     <div class="card institution-card">
         <div class="card-body p-4">
-            <h2 class="section-title">Datos académicos</h2>
+            <h2 class="section-title">Datos de matrícula</h2>
             <form asp-controller="Matricula" asp-action="Confirmar" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" asp-for="IdAlumno" />
