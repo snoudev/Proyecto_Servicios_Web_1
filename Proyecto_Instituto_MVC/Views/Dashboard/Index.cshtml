@@ -80,7 +80,7 @@
                 <h2 id="matriculasPorCarrera" class="section-title mb-0">Matrículas por Carrera</h2>
                 <div class="dashboard-filter">
                     <label for="filtroCarrera" class="form-label small mb-1">Carrera</label>
-                    <select id="filtroCarrera" class="form-select" aria-describedby="alcanceFiltro">
+                    <select id="filtroCarrera" class="form-select">
                 <option value="">Todas las carreras</option>
                 @foreach (var nombre in carreras.Select(c => c.Carrera).Concat(actividad.Select(a => a.Carrera)).Distinct().OrderBy(n => n))
                 {
@@ -89,7 +89,6 @@
             </select>
                 </div>
             </div>
-            <p id="alcanceFiltro" class="small text-muted mb-3">El filtro aplica a ambas tablas; los indicadores superiores son generales.</p>
             <div class="table-responsive">
     <table class="table institution-table table-hover align-middle mb-0">
         <thead>
