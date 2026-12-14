@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Campus 360</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Proyecto_Instituto.styles.css" asp-append-version="true" />
+</head>
+<body class="campus-page">
+    <aside class="navbar navbar-expand-lg navbar-dark campus-sidebar" aria-label="Navegación principal">
+        <div class="d-flex align-items-center justify-content-between gap-2">
+            <a class="campus-brand text-decoration-none" asp-area="" asp-controller="Dashboard" asp-action="Index">
+                <span class="campus-brand-name">Campus 360</span>
+                <span class="campus-brand-caption">Sistema de Gestión Académica</span>
+            </a>
+            <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navegacionCampus" aria-controls="navegacionCampus"
+                    aria-expanded="false" aria-label="Abrir navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+        <nav id="navegacionCampus" class="collapse navbar-collapse campus-menu">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <ul class="navbar-nav flex-column w-100" id="menuPrincipal">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Alumnos" asp-action="Index">Gestión de Alumnos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="PagoMatricula" asp-action="Registrar">Pago inicial</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Matricula" asp-action="Index">Matrículas y boletas</a>
+                    </li>
+                </ul>
+            }
+        </nav>
+    </aside>
+
+    <div class="campus-shell">
+        <header class="campus-topbar d-flex justify-content-end align-items-center px-3 px-lg-4">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <div class="d-flex flex-wrap justify-content-end align-items-center gap-3 py-2">
+                    <div class="small text-end">
+                        <span class="fw-semibold d-block">@User.Identity.Name</span>
+                        <span class="text-muted">@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</span>
+                    </div>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-outline-institution">Cerrar sesión</button>
+                    </form>
+                </div>
+            }
+            else
+            {
+                <a class="btn btn-sm btn-outline-institution" asp-controller="Account" asp-action="Login">Iniciar sesión</a>
+            }
+        </header>
+
+        <div class="container campus-content">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+
+        <footer class="border-top campus-footer text-muted">
+            <div class="container">
+                &copy; 2026 - Campus 360 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+        </footer>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

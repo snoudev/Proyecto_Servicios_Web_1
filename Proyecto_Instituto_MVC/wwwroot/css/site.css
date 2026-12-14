@@ -1,0 +1,306 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* Estilos reutilizables para paneles e indicadores institucionales. */
+.page-heading h1 {
+  color: #173f68;
+  font-weight: 700;
+}
+
+.stat-card,
+.institution-card {
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.6rem;
+  box-shadow: 0 2px 8px rgba(24, 55, 86, 0.05);
+}
+
+.stat-card {
+  border-top: 3px solid #23639a;
+  border-left: 4px solid #23639a;
+  border-top-width: 1px;
+}
+
+.stat-card-success {
+  border-left-color: #23815b;
+  background-color: #f7fcf9;
+}
+
+.stat-card-warning {
+  border-left-color: #e2ae2f;
+  background-color: #fffdf5;
+}
+
+.stat-card-neutral {
+  border-left-color: #8493a5;
+  background-color: #f8f9fb;
+}
+
+.stat-card-compact .card-body {
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.stat-label {
+  color: #5c6877;
+  font-size: 0.875rem;
+  margin-bottom: 0.6rem;
+}
+
+.stat-value {
+  color: #1b4d7c;
+  font-size: 2rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.stat-card-success .stat-value {
+  color: #20724f;
+}
+
+.stat-card-warning .stat-value {
+  color: #866000;
+}
+
+.stat-card-neutral .stat-value {
+  color: #4f5e6f;
+}
+
+.stat-card-compact .stat-value {
+  font-size: 1.4rem;
+}
+
+.stat-card:not(.stat-card-compact) .card-body {
+  padding: 1.4rem;
+}
+
+.stat-card:not(.stat-card-compact) .stat-label {
+  min-height: 2.6em;
+}
+
+.dashboard-filter {
+  width: 100%;
+  max-width: 320px;
+}
+
+.section-title {
+  color: #173f68;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.institution-table {
+  min-width: 560px;
+}
+
+.institution-table-wide {
+  min-width: 850px;
+}
+
+.institution-table thead th {
+  background-color: #214f7c;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.85rem;
+  white-space: nowrap;
+}
+
+.institution-table tbody td {
+  border-color: #e8edf2;
+  padding: 0.8rem 0.85rem;
+}
+
+.institution-card .form-label {
+  color: #334b63;
+  font-weight: 600;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #23639a;
+  box-shadow: 0 0 0 0.2rem rgba(35, 99, 154, 0.15);
+}
+
+.btn-institution {
+  background-color: #214f7c;
+  border-color: #214f7c;
+  color: #fff;
+}
+
+.btn-institution:hover,
+.btn-institution:focus-visible {
+  background-color: #173f68;
+  border-color: #173f68;
+  color: #fff;
+}
+
+.btn-outline-institution {
+  border-color: #214f7c;
+  color: #214f7c;
+}
+
+.btn-outline-institution:hover,
+.btn-outline-institution:focus-visible {
+  background-color: #214f7c;
+  border-color: #214f7c;
+  color: #fff;
+}
+
+.flow-step {
+  color: #214f7c;
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.detail-label {
+  color: #5c6877;
+  display: block;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.payment-amount {
+  color: #20724f;
+  font-weight: 700;
+}
+
+.payment-pending {
+  border-top: 3px solid #e2ae2f;
+}
+
+/* Navegación compartida: lateral en escritorio y desplegable en móvil. */
+.campus-page {
+  margin-bottom: 0;
+}
+
+.campus-sidebar {
+  background-color: #173f68;
+  display: block;
+  padding: 1.5rem 1rem;
+}
+
+.campus-sidebar .campus-brand {
+  display: block;
+  min-width: 0;
+}
+
+.campus-brand-name {
+  display: block;
+  color: #fff;
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.campus-brand-caption {
+  display: block;
+  color: #d4e1ef;
+  font-size: 0.78rem;
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+.campus-menu {
+  margin-top: 1.5rem;
+}
+
+#menuPrincipal {
+  gap: 0.5rem;
+}
+
+#menuPrincipal .nav-link {
+  color: #edf3f8;
+  padding: 0.85rem 0.9rem;
+  border-radius: 0.4rem;
+}
+
+#menuPrincipal .nav-link:hover,
+#menuPrincipal .nav-link:focus-visible {
+  background-color: #285783;
+  color: #fff;
+}
+
+#menuPrincipal .nav-link.active {
+  background-color: #edf3f8;
+  color: #173f68;
+  font-weight: 700;
+}
+
+.campus-shell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+.campus-topbar {
+  min-height: 76px;
+  background-color: #fff;
+  border-bottom: 1px solid #dce5ee;
+}
+
+.campus-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.campus-footer {
+  padding: 1rem 0;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 992px) {
+  .campus-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 240px;
+    overflow-y: auto;
+    z-index: 1030;
+  }
+
+  .campus-menu {
+    align-items: stretch;
+  }
+
+  .campus-shell {
+    margin-left: 240px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .campus-shell {
+    min-height: calc(100vh - 100px);
+  }
+}

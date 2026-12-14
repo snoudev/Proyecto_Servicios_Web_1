@@ -1,0 +1,142 @@
+@using Proyecto_Instituto_MVC.DTOs.Catalogo
+@using Proyecto_Instituto_MVC.DTOs.Matricula
+@model RegistrarPagoInicialApiRequest
+
+@{
+    ViewData["Title"] = "Pago inicial de matrícula";
+    var tiposDocumento = ViewBag.TiposDocumento as List<CatalogoItemApiResponse> ?? [];
+    var mediosPago = ViewBag.MediosPago as List<CatalogoItemApiResponse> ?? [];
+
+    var urlBuscar = Url.Action("BuscarAlumno", "PagoMatricula");
+    var urlConfirmar = Url.Action("Confirmar", "Matricula");
+}
+
+<div class="container py-4">
+    <header class="page-heading mb-4">
+        <span class="flow-step">Paso 1 de 3</span>
+        <h1 class="h2 mb-1">Pago inicial de matrícula</h1>
+    </header>
+
+    @if (TempData["Error"] is string error)
+    {
+        <div class="alert alert-danger" role="alert">@error</div>
+    }
+
+
+    @if (TempData["Success"] is string success && success.Trim() != "Matrícula confirmada correctamente.")
+    {
+        <div class="alert alert-success" role="status">@success</div>
+    }
+    <form id="formPago" data-url-buscar="@urlBuscar" data-url-confirmar="@urlConfirmar" asp-controller="PagoMatricula" asp-action="Registrar" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <section class="card institution-card mb-4" aria-labelledby="buscarAlumnoTitulo">
+            <div class="card-body p-4">
+                <h2 id="buscarAlumnoTitulo" class="section-title">1. Buscar alumno</h2>
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label for="IdTipoDocumento" class="form-label">Tipo de documento</label>
+                        <select asp-for="IdTipoDocumento" id="IdTipoDocumento" class="form-select">
+                            <option value="">-- Seleccione --</option>
+                            @foreach (var tipo in tiposDocumento)
+                            {
+                                <option value="@tipo.Id">@tipo.Nombre</option>
+                            }
+                        </select>
+                        <span asp-validation-for="IdTipoDocumento" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-5">
+                        <label for="Documento" class="form-label">Número de documento</label>
+                        <input asp-for="Documento" id="Documento" class="form-control" />
+                        <span asp-validation-for="Documento" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="button" id="btnBuscar" class="btn btn-outline-institution w-100">Buscar alumno</button>
+                    </div>
+                </div>
+                <p id="mensajeBusqueda" class="small text-muted mt-3 mb-0" role="status"></p>
+            </div>
+        </section>
+
+        <div id="seccionAlumno" hidden>
+            <section class="card institution-card mb-4" aria-labelledby="datosAlumnoTitulo">
+                <div class="card-body p-4">
+                    <h2 id="datosAlumnoTitulo" class="section-title">2. Datos del alumno</h2>
+
+                    <div id="datosAlumno" hidden>
+                        <div class="row g-3">
+                            <div class="col-md-6"><strong>Nombre:</strong> <span id="nombreAlumno"></span></div>
+                            <div class="col-md-6"><strong>Documento:</strong> <span id="documentoAlumno"></span></div>
+                            <div class="col-md-6"><strong>Teléfono:</strong> <span id="telefonoAlumno"></span></div>
+                            <div class="col-md-6"><strong>Correo:</strong> <span id="correoAlumno"></span></div>
+                        </div>
+                    </div>
+
+                    <div id="datosNuevoAlumno" hidden>
+                        <p class="text-muted">No se encontró un alumno registrado. Ingrese sus datos:</p>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Nombres" class="form-label">Nombres</label>
+                                <input asp-for="Nombres" class="form-control" />
+                                <span asp-validation-for="Nombres" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Apellidos" class="form-label">Apellidos</label>
+                                <input asp-for="Apellidos" class="form-control" />
+                                <span asp-validation-for="Apellidos" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Telefono" class="form-label">Teléfono</label>
+                                <input asp-for="Telefono" class="form-control" />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Correo" class="form-label">Correo</label>
+                                <input asp-for="Correo" class="form-control" />
+                                <span asp-validation-for="Correo" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div id="seccionPago" class="card institution-card mb-4">
+                <div class="card-body p-4">
+                    <h2 class="section-title">3. Datos del pago inicial</h2>
+                    <p class="mb-3"><strong>Monto:</strong> <span class="payment-amount">S/ 200.00</span></p>
+                    <div class="col-md-6">
+                        <label asp-for="IdMedioPago" class="form-label">Medio de pago</label>
+                        <select asp-for="IdMedioPago" id="IdMedioPago" class="form-select">
+                            <option value="">-- Seleccione un medio de pago --</option>
+                            @foreach (var medio in mediosPago)
+                            {
+                                <option value="@medio.Id">@medio.Nombre</option>
+                            }
+                        </select>
+                        <span asp-validation-for="IdMedioPago" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pagoPendiente" class="card institution-card payment-pending mb-4" hidden>
+                <div class="card-body p-4">
+                    <h2 class="section-title">Pago pendiente encontrado</h2>
+                    <p class="mb-1"><strong>Monto:</strong> S/ <span id="montoPendiente"></span></p>
+                    <p class="mb-1"><strong>Medio de pago:</strong> <span id="medioPagoPendiente"></span></p>
+                    <p class="mb-2"><strong>Fecha:</strong> <span id="fechaPagoPendiente"></span></p>
+                    <p class="text-muted mb-0">Este alumno ya cuenta con un pago inicial pendiente. Puede continuar con su matrícula.</p>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" id="btnRegistrar" class="btn btn-institution" disabled>Registrar pago</button>
+                <button type="button" id="btnContinuar" class="btn btn-outline-institution" disabled>Continuar matrícula</button>
+            </div>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/pago-matricula.js" asp-append-version="true"></script>
+}
