@@ -23,7 +23,19 @@
 
     <section class="card institution-card mb-4" aria-labelledby="alumnoMatricula">
         <div class="card-body p-4">
-            <h2 id="alumnoMatricula" class="section-title">Datos del alumno</h2><span class="detail-label">Identificador del alumno</span><strong>@Model.IdAlumno</strong>
+            <h2 id="alumnoMatricula" class="section-title">Datos del alumno</h2>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <span class="detail-label">Nombres y apellidos</span>
+                    <strong>@ViewBag.Alumno.NombreCompleto</strong>
+                </div>
+
+                <div class="col-md-6">
+                    <span class="detail-label">Documento</span>
+                    <strong>@ViewBag.Alumno.TipoDocumento: @ViewBag.Alumno.Documento</strong>
+                </div>
+            </div>
         </div>
     </section>
 
