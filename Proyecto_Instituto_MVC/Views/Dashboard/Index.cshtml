@@ -6,64 +6,84 @@
     var actividad = Model?.ActividadReciente ?? [];
 }
 
-<div class="container mt-4">
-    <h2 class="mb-4">Dashboard y Estadística</h2>
+<div class="container py-4">
+    <header class="page-heading mb-4">
+        <h1 class="h2 mb-1">Dashboard</h1>
+        <p class="text-muted mb-0">Resumen general del instituto</p>
+    </header>
 
-    <div class="row g-3 mb-4">
-        <div class="col-md-3">
-            <div class="card p-3">
-                <small class="text-muted">Alumnos Activos</small>
-                <h4>@resumen.TotalAlumnosActivos</h4>
+    <div class="row g-3 mb-3">
+        <div class="col-sm-6 col-xl-3">
+            <div class="card stat-card stat-card-success h-100">
+                <div class="card-body">
+                    <p class="stat-label">Alumnos activos</p>
+                    <h2 class="stat-value mb-0">@resumen.TotalAlumnosActivos</h2>
+                </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card p-3">
-                <small class="text-muted">Alumnos Inactivos</small>
-                <h4>@resumen.TotalAlumnosInactivos</h4>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card stat-card stat-card-success h-100">
+                <div class="card-body">
+                    <p class="stat-label">Matrículas confirmadas</p>
+                    <h2 class="stat-value mb-0">@resumen.TotalMatriculasConfirmadas</h2>
+                </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card p-3">
-                <small class="text-muted">Matrículas Confirmadas</small>
-                <h4>@resumen.TotalMatriculasConfirmadas</h4>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card stat-card stat-card-warning h-100">
+                <div class="card-body">
+                    <p class="stat-label">Pagos pendientes de matrícula</p>
+                    <h2 class="stat-value mb-0">@resumen.PagosPendientesDeMatricula</h2>
+                </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card p-3">
-                <small class="text-muted">Recaudación Ciclos</small>
-                <h4>S/ @resumen.TotalRecaudacionCiclos.ToString("N2")</h4>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <p class="stat-label">Recaudación de ciclos</p>
+                    <h2 class="stat-value mb-0">S/ @resumen.TotalRecaudacionCiclos.ToString("N2")</h2>
+                </div>
             </div>
         </div>
     </div>
 
     <div class="row g-3 mb-4">
         <div class="col-md-4">
-            <div class="card p-3">
-                <small class="text-muted">Pagos Iniciales</small>
-                <h5>@resumen.TotalPagosIniciales</h5>
+            <div class="card stat-card stat-card-neutral stat-card-compact h-100">
+                <div class="card-body">
+                    <p class="stat-label">Alumnos inactivos</p>
+                    <h3 class="stat-value mb-0">@resumen.TotalAlumnosInactivos</h3>
+                </div>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card p-3">
-                <small class="text-muted">Pagos Pendientes de Matrícula</small>
-                <h5>@resumen.PagosPendientesDeMatricula</h5>
+            <div class="card stat-card stat-card-compact h-100">
+                <div class="card-body">
+                    <p class="stat-label">Pagos iniciales</p>
+                    <h3 class="stat-value mb-0">@resumen.TotalPagosIniciales</h3>
+                </div>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card p-3">
-                <small class="text-muted">Monto Total Pagos Iniciales</small>
-                <h5>S/ @resumen.MontoTotalPagosIniciales.ToString("N2")</h5>
+            <div class="card stat-card stat-card-compact h-100">
+                <div class="card-body">
+                    <p class="stat-label">Monto total de pagos iniciales</p>
+                    <h3 class="stat-value mb-0">S/ @resumen.MontoTotalPagosIniciales.ToString("N2")</h3>
+                </div>
             </div>
         </div>
     </div>
 
-    <h4>Matrículas por Carrera</h4>
-    <table class="table table-bordered table-striped mb-4">
+    <section class="card institution-card mb-4" aria-labelledby="matriculasPorCarrera">
+        <div class="card-body">
+            <h2 id="matriculasPorCarrera" class="section-title">Matrículas por Carrera</h2>
+            <div class="table-responsive">
+    <table class="table institution-table table-hover align-middle mb-0">
         <thead>
             <tr>
-                <th>Carrera</th>
-                <th>Cantidad Matrículas</th>
-                <th>Total Ciclo</th>
+                <th scope="col">Carrera</th>
+                <th scope="col">Cantidad Matrículas</th>
+                <th scope="col">Total Ciclo</th>
             </tr>
         </thead>
         <tbody>
@@ -86,18 +106,24 @@
             }
         </tbody>
     </table>
+            </div>
+        </div>
+    </section>
 
-    <h4>Actividad Reciente</h4>
-    <table class="table table-bordered table-striped">
+    <section class="card institution-card" aria-labelledby="actividadReciente">
+        <div class="card-body">
+            <h2 id="actividadReciente" class="section-title">Actividad Reciente</h2>
+            <div class="table-responsive">
+    <table class="table institution-table institution-table-wide table-hover align-middle mb-0">
         <thead>
             <tr>
-                <th>Fecha</th>
-                <th>Alumno</th>
-                <th>Documento</th>
-                <th>Carrera</th>
-                <th>Turno</th>
-                <th>Modalidad</th>
-                <th>Total Ciclo</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Alumno</th>
+                <th scope="col">Documento</th>
+                <th scope="col">Carrera</th>
+                <th scope="col">Turno</th>
+                <th scope="col">Modalidad</th>
+                <th scope="col">Total Ciclo</th>
             </tr>
         </thead>
         <tbody>
@@ -124,4 +150,7 @@
             }
         </tbody>
     </table>
+            </div>
+        </div>
+    </section>
 </div>

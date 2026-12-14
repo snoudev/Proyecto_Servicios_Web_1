@@ -1,34 +1,95 @@
-﻿@using Proyecto_Instituto_MVC.DTOs.Matricula
+@using Proyecto_Instituto_MVC.DTOs.Matricula
 @model MatriculaApiResponse
+@{
+    ViewData["Title"] = "Boleta de matrícula";
+}
 
-<h2>Boleta informativa de matrícula</h2>
+<div class="container py-4">
+    <header class="page-heading mb-4">
+        <span class="flow-step">Paso 3 de 3</span>
+        <h1 class="h2 mb-1">Boleta informativa de matrícula</h1>
+        <p class="text-muted mb-0">Resumen de la matrícula confirmada</p>
+    </header>
 
-<p><strong>Instituto:</strong> @Model.NombreInstituto</p>
-<p><strong>Fecha de matrícula:</strong> @Model.FechaMatricula.ToString("dd/MM/yyyy")</p>
-<p><strong>Alumno:</strong> @Model.NombreCompletoAlumno (@Model.TipoDocumento: @Model.Documento)</p>
-<p><strong>Carrera:</strong> @Model.Carrera</p>
-<p><strong>Ciclo:</strong> Ciclo @Model.NumeroCiclo (@Model.DuracionMeses meses)</p>
-<p><strong>Turno:</strong> @Model.Turno</p>
-<p><strong>Modalidad:</strong> @Model.Modalidad</p>
+    <section class="card institution-card mb-4" aria-labelledby="datosMatriculaTitulo">
+        <div class="card-body p-4">
+            <h2 id="datosMatriculaTitulo" class="section-title">Datos de la matrícula</h2>
+            <div class="row g-3">
+                <div class="col-md-6"><span class="detail-label">Instituto</span><strong>@Model.NombreInstituto</strong></div>
+                <div class="col-md-6"><span class="detail-label">Fecha de matrícula</span><strong>@Model.FechaMatricula.ToString("dd/MM/yyyy")</strong></div>
+                <div class="col-md-6"><span class="detail-label">Alumno</span><strong>@Model.NombreCompletoAlumno (@Model.TipoDocumento: @Model.Documento)</strong></div>
+                <div class="col-md-6"><span class="detail-label">Carrera</span><strong>@Model.Carrera</strong></div>
+                <div class="col-md-4"><span class="detail-label">Ciclo</span><strong>Ciclo @Model.NumeroCiclo (@Model.DuracionMeses meses)</strong></div>
+                <div class="col-md-4"><span class="detail-label">Turno</span><strong>@Model.Turno</strong></div>
+                <div class="col-md-4"><span class="detail-label">Modalidad</span><strong>@Model.Modalidad</strong></div>
+            </div>
+        </div>
+    </section>
 
-<h3>Cursos del ciclo</h3>
-<ul>
-    @foreach (var curso in Model.Cursos)
-    {
-        <li>@curso.NombreCurso — S/ @curso.PrecioAplicado.ToString("0.00")</li>
-    }
-</ul>
+    <section class="card institution-card mb-4" aria-labelledby="cursosTitulo">
+        <div class="card-body p-4">
+            <h2 id="cursosTitulo" class="section-title">Cursos del ciclo</h2>
+            <div class="table-responsive">
+                <table class="table institution-table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">Curso</th>
+                            <th scope="col" class="text-end">Precio aplicado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var curso in Model.Cursos)
+                        {
+                            <tr>
+                                <td>@curso.NombreCurso</td>
+                                <td class="text-end">S/ @curso.PrecioAplicado.ToString("0.00")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
 
-<p><strong>Pago inicial:</strong> S/ @Model.PagoInicial.ToString("0.00") (@Model.EstadoPagoInicial)</p>
-<p><strong>Total del ciclo:</strong> S/ @Model.TotalCiclo.ToString("0.00")</p>
+    <section class="card institution-card mb-4" aria-labelledby="pagosTitulo">
+        <div class="card-body p-4">
+            <h2 id="pagosTitulo" class="section-title">Pagos y cronograma</h2>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <span class="detail-label">Pago inicial</span>
+                    <strong class="payment-amount">S/ @Model.PagoInicial.ToString("0.00") (@Model.EstadoPagoInicial)</strong>
+                </div>
+                <div class="col-md-6">
+                    <span class="detail-label">Total del ciclo</span>
+                    <strong class="payment-amount">S/ @Model.TotalCiclo.ToString("0.00")</strong>
+                </div>
+            </div>
 
-<h3>Cronograma informativo mensual</h3>
-<ul>
-    @foreach (var cuota in Model.CronogramaMensual)
-    {
-        <li>Cuota @cuota.NumeroCuota: S/ @cuota.Monto.ToString("0.00")</li>
-    }
-</ul>
+            <h3 class="h6 mb-3">Cronograma informativo mensual</h3>
+            <div class="table-responsive">
+                <table class="table institution-table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">Cuota</th>
+                            <th scope="col" class="text-end">Monto</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var cuota in Model.CronogramaMensual)
+                        {
+                            <tr>
+                                <td>Cuota @cuota.NumeroCuota</td>
+                                <td class="text-end">S/ @cuota.Monto.ToString("0.00")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
 
-<a asp-controller="Matricula" asp-action="Index">Ver matrículas</a>
-<a asp-controller="PagoMatricula" asp-action="Registrar">Nuevo pago inicial</a>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-controller="Matricula" asp-action="Index" class="btn btn-outline-institution">Ver matrículas</a>
+        <a asp-controller="PagoMatricula" asp-action="Registrar" class="btn btn-institution">Nuevo pago inicial</a>
+    </div>
+</div>

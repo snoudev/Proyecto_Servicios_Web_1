@@ -29,3 +29,155 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Estilos reutilizables para paneles e indicadores institucionales. */
+.page-heading h1 {
+  color: #173f68;
+  font-weight: 700;
+}
+
+.stat-card,
+.institution-card {
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.6rem;
+  box-shadow: 0 2px 8px rgba(24, 55, 86, 0.05);
+}
+
+.stat-card {
+  border-top: 3px solid #23639a;
+}
+
+.stat-card-success {
+  border-top-color: #23815b;
+}
+
+.stat-card-warning {
+  border-top-color: #e2ae2f;
+}
+
+.stat-card-neutral {
+  border-top-color: #8493a5;
+}
+
+.stat-card-compact .card-body {
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.stat-label {
+  color: #5c6877;
+  font-size: 0.875rem;
+  margin-bottom: 0.6rem;
+}
+
+.stat-value {
+  color: #1b4d7c;
+  font-size: 1.55rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.stat-card-success .stat-value {
+  color: #20724f;
+}
+
+.stat-card-warning .stat-value {
+  color: #866000;
+}
+
+.stat-card-neutral .stat-value {
+  color: #4f5e6f;
+}
+
+.stat-card-compact .stat-value {
+  font-size: 1.3rem;
+}
+
+.section-title {
+  color: #173f68;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.institution-table {
+  min-width: 560px;
+}
+
+.institution-table-wide {
+  min-width: 850px;
+}
+
+.institution-table thead th {
+  background-color: #214f7c;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.85rem;
+  white-space: nowrap;
+}
+
+.institution-table tbody td {
+  border-color: #e8edf2;
+  padding: 0.8rem 0.85rem;
+}
+
+.institution-card .form-label {
+  color: #334b63;
+  font-weight: 600;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #23639a;
+  box-shadow: 0 0 0 0.2rem rgba(35, 99, 154, 0.15);
+}
+
+.btn-institution {
+  background-color: #214f7c;
+  border-color: #214f7c;
+  color: #fff;
+}
+
+.btn-institution:hover,
+.btn-institution:focus-visible {
+  background-color: #173f68;
+  border-color: #173f68;
+  color: #fff;
+}
+
+.btn-outline-institution {
+  border-color: #214f7c;
+  color: #214f7c;
+}
+
+.btn-outline-institution:hover,
+.btn-outline-institution:focus-visible {
+  background-color: #214f7c;
+  border-color: #214f7c;
+  color: #fff;
+}
+
+.flow-step {
+  color: #214f7c;
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.detail-label {
+  color: #5c6877;
+  display: block;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.payment-amount {
+  color: #20724f;
+  font-weight: 700;
+}
+
+.payment-pending {
+  border-top: 3px solid #e2ae2f;
+}

@@ -1,9 +1,35 @@
-﻿@model Proyecto_Instituto_MVC.Models.ViewModels.LoginViewModel
+@model Proyecto_Instituto_MVC.Models.ViewModels.LoginViewModel
 
-<form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
-    @Html.AntiForgeryToken()
-    <div asp-validation-summary="ModelOnly"></div>
-    <input asp-for="Correo" placeholder="Correo" />
-    <input asp-for="Password" placeholder="Clave" />
-    <button type="submit">Entrar</button>
-</form>
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <header class="page-heading text-center mb-4">
+                <h1 class="h2 mb-1">Iniciar sesión</h1>
+                <p class="text-muted mb-0">Accede al sistema del instituto</p>
+            </header>
+
+            <div class="card institution-card">
+                <div class="card-body p-4">
+                    <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Correo" class="form-label">Correo</label>
+                            <input asp-for="Correo" class="form-control" placeholder="Ingresa tu correo" autocomplete="username" />
+                            <span asp-validation-for="Correo" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Password" class="form-label">Contraseña</label>
+                            <input asp-for="Password" class="form-control" placeholder="Ingresa tu contraseña" autocomplete="current-password" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-institution w-100">Entrar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
