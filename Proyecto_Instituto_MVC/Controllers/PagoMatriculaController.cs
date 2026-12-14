@@ -49,8 +49,6 @@ public class PagoMatriculaController(
             return View(request);
         }
 
-        TempData["Success"] = resultado.Mensaje;
-
         return RedirectToAction("Confirmar", "Matricula", new
         {
             idAlumno = resultado.Data.IdAlumno,

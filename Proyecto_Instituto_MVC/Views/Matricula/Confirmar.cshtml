@@ -1,56 +1,94 @@
-﻿@using Proyecto_Instituto_MVC.DTOs.Catalogo
+@using Proyecto_Instituto_MVC.DTOs.Catalogo
 @using Proyecto_Instituto_MVC.DTOs.Matricula
 @model ConfirmarMatriculaApiRequest
+
 @{
+    ViewData["Title"] = "Confirmar matrícula";
     var carreras = ViewBag.Carreras as List<CatalogoItemApiResponse> ?? [];
     var turnos = ViewBag.Turnos as List<CatalogoItemApiResponse> ?? [];
     var modalidades = ViewBag.Modalidades as List<CatalogoItemApiResponse> ?? [];
 }
 
-<h2>Confirmar matrícula (Ciclo 1)</h2>
+<div class="container py-4">
+    <header class="page-heading mb-4">
+        <span class="flow-step">Paso 2 de 3</span>
+        <h1 class="h2 mb-1">Confirmar matrícula</h1>
+        <p class="text-muted mb-0">Selecciona carrera, turno y modalidad para el ciclo 1</p>
+    </header>
 
-@if (TempData["Error"] is string err)
-{
-    <p>@err</p>
-}
+    @if (TempData["Error"] is string err)
+    {
+        <div class="alert alert-danger" role="alert">@err</div>
+    }
 
-<form asp-controller="Matricula" asp-action="Confirmar" method="post">
-    @Html.AntiForgeryToken()
-    <input type="hidden" asp-for="IdAlumno" />
-    <input type="hidden" asp-for="IdPagoMatricula" />
+    <section class="card institution-card mb-4" aria-labelledby="alumnoMatricula">
+        <div class="card-body p-4">
+            <h2 id="alumnoMatricula" class="section-title">Datos del alumno</h2>
 
-    <div>
-        <label>Carrera:</label>
-        <select asp-for="IdCarrera">
-            <option value="">-- Selecciona carrera --</option>
-            @foreach (var c in carreras)
-            {
-                <option value="@c.Id">@c.Nombre</option>
-            }
-        </select>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <span class="detail-label">Nombres y apellidos</span>
+                    <strong>@ViewBag.Alumno.NombreCompleto</strong>
+                </div>
+
+                <div class="col-md-6">
+                    <span class="detail-label">Documento</span>
+                    <strong>@ViewBag.Alumno.TipoDocumento: @ViewBag.Alumno.Documento</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="card institution-card">
+        <div class="card-body p-4">
+            <h2 class="section-title">Datos de matrícula</h2>
+            <form asp-controller="Matricula" asp-action="Confirmar" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="IdAlumno" />
+                <input type="hidden" asp-for="IdPagoMatricula" />
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="IdCarrera" class="form-label">Carrera</label>
+                        <select asp-for="IdCarrera" class="form-select">
+                            <option value="">-- Selecciona carrera --</option>
+                            @foreach (var c in carreras)
+                            {
+                                <option value="@c.Id">@c.Nombre</option>
+                            }
+                        </select>
+                        <span asp-validation-for="IdCarrera" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="IdTurno" class="form-label">Turno</label>
+                        <select asp-for="IdTurno" class="form-select">
+                            <option value="">-- Selecciona turno --</option>
+                            @foreach (var t in turnos)
+                            {
+                                <option value="@t.Id">@t.Nombre</option>
+                            }
+                        </select>
+                        <span asp-validation-for="IdTurno" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="IdModalidad" class="form-label">Modalidad</label>
+                        <select asp-for="IdModalidad" class="form-select">
+                            <option value="">-- Selecciona modalidad --</option>
+                            @foreach (var m in modalidades)
+                            {
+                                <option value="@m.Id">@m.Nombre</option>
+                            }
+                        </select>
+                        <span asp-validation-for="IdModalidad" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-institution">Confirmar matrícula</button>
+                </div>
+            </form>
+        </div>
     </div>
-
-    <div>
-        <label>Turno:</label>
-        <select asp-for="IdTurno">
-            <option value="">-- Selecciona turno --</option>
-            @foreach (var t in turnos)
-            {
-                <option value="@t.Id">@t.Nombre</option>
-            }
-        </select>
-    </div>
-
-    <div>
-        <label>Modalidad:</label>
-        <select asp-for="IdModalidad">
-            <option value="">-- Selecciona modalidad --</option>
-            @foreach (var m in modalidades)
-            {
-                <option value="@m.Id">@m.Nombre</option>
-            }
-        </select>
-    </div>
-
-    <button type="submit">Confirmar matrícula</button>
-</form>
+</div>

@@ -9,7 +9,8 @@ namespace Proyecto_Instituto_MVC.Controllers;
 [Authorize]
 public class MatriculaController(
     MatriculaService matriculaService,
-    CatalogoService catalogoService) : Controller
+    CatalogoService catalogoService,
+    AlumnoService alumnoService) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index(string? buscar = null)
@@ -28,7 +29,11 @@ public class MatriculaController(
             return RedirectToAction("Registrar", "PagoMatricula");
         }
 
-        await CargarCatalogosAsync();
+        if (!await CargarDatosConfirmacionAsync(idAlumno))
+        {
+            TempData["Error"] = "No se encontró el alumno indicado.";
+            return RedirectToAction("Registrar", "PagoMatricula");
+        }
 
         var model = new ConfirmarMatriculaApiRequest
         {
@@ -44,23 +49,28 @@ public class MatriculaController(
     public async Task<IActionResult> Confirmar(ConfirmarMatriculaApiRequest request)
     {
         var idUsuarioClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
         if (int.TryParse(idUsuarioClaim, out var idUsuario))
-        {
             request.IdUsuario = idUsuario;
-        }
 
         if (request.IdAlumno <= 0 || request.IdPagoMatricula <= 0 ||
             request.IdCarrera <= 0 || request.IdTurno <= 0 || request.IdModalidad <= 0)
         {
             TempData["Error"] = "Complete el alumno, pago inicial, carrera, turno y modalidad.";
-            await CargarCatalogosAsync();
+
+            if (!await CargarDatosConfirmacionAsync(request.IdAlumno))
+                return RedirectToAction("Registrar", "PagoMatricula");
+
             return View(request);
         }
 
         if (request.IdUsuario <= 0)
         {
             TempData["Error"] = "No se pudo identificar al usuario de la sesión.";
-            await CargarCatalogosAsync();
+
+            if (!await CargarDatosConfirmacionAsync(request.IdAlumno))
+                return RedirectToAction("Registrar", "PagoMatricula");
+
             return View(request);
         }
 
@@ -69,7 +79,10 @@ public class MatriculaController(
         if (!resultado.Ok || resultado.Data is null)
         {
             TempData["Error"] = resultado.Mensaje;
-            await CargarCatalogosAsync();
+
+            if (!await CargarDatosConfirmacionAsync(request.IdAlumno))
+                return RedirectToAction("Registrar", "PagoMatricula");
+
             return View(request);
         }
 
@@ -102,5 +115,19 @@ public class MatriculaController(
         ViewBag.Carreras = await catalogoService.ListarCarrerasAsync();
         ViewBag.Turnos = await catalogoService.ListarTurnosAsync();
         ViewBag.Modalidades = await catalogoService.ListarModalidadesAsync();
+    }
+
+    private async Task<bool> CargarDatosConfirmacionAsync(int idAlumno)
+    {
+        var alumno = await alumnoService.ObtenerPorIdAsync(idAlumno);
+
+        if (alumno is null)
+            return false;
+
+        ViewBag.Alumno = alumno;
+
+        await CargarCatalogosAsync();
+
+        return true;
     }
 }
